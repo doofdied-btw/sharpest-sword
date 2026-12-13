@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://5vqt1xbmpcal"]
+
+[ext_resource type="Texture2D" uid="uid://blu6gpdpc6tkl" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bfwlupl1wohtp" path="res://Player.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://wwq6j6f3db4x" path="res://control.gd" id="3_h2yge"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_y6uw8"]
+
+[node name="Main" type="Node2D" unique_id=616450491]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1689633399]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=674531298]
+position = Vector2(208, 299)
+shape = SubResource("WorldBoundaryShape2D_y6uw8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=155008949]
+position = Vector2(226, 166)
+texture = ExtResource("1_ig7tw")
+
+[node name="CharacterBody2D" parent="." unique_id=2146045675 instance=ExtResource("2_0xm2m")]
+position = Vector2(381, 92)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=494254661]
+
+[node name="Control" type="Control" parent="." unique_id=1063527695]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_h2yge")
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=315570575]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="Label" type="Label" parent="Control" unique_id=536446721]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://bfwlupl1wohtp"]
+
+[ext_resource type="Script" uid="uid://cndb1lj63wbdp" path="res://player.gd" id="1_kpjcp"]
+[ext_resource type="Script" uid="uid://lvufi2w0pqay" path="res://health_componant.gd" id="3_e80uo"]
+[ext_resource type="Texture2D" uid="uid://oewyd76yeq0n" path="res://spite.png" id="3_kne1u"]
+[ext_resource type="Script" uid="uid://bptnju636vkym" path="res://hurt_box_componant.gd" id="4_cxr5p"]
+[ext_resource type="Script" uid="uid://d2x7qeimhq10o" path="res://hit_box_componant.gd" id="4_e80uo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6uw8"]
+size = Vector2(5, 8)
+
+[sub_resource type="Animation" id="Animation_kpjcp"]
+resource_name = "Attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Dash"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D/HitBoxComponat:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_portal"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_kne1u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Dash"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D/HitBoxComponat:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e80uo"]
+_data = {
+&"Attack": SubResource("Animation_kpjcp"),
+&"RESET": SubResource("Animation_kne1u")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kne1u"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(0, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(21, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(0, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdg3f"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(7, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(28, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(14, 0, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi0c6"]
+atlas = ExtResource("3_kne1u")
+region = Rect2(21, 0, 7, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y6uw8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kne1u")
+}],
+"loop": 1,
+"name": &"Dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e80uo")
+}],
+"loop": 1,
+"name": &"Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxr5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtqjt")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ncpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi0c6")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rq17j"]
+size = Vector2(4, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=2146045675]
+script = ExtResource("1_kpjcp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1747823225]
+shape = SubResource("RectangleShape2D_y6uw8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1400127981]
+libraries/ = SubResource("AnimationLibrary_e80uo")
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=1993661393]
+wait_time = 0.15
+one_shot = true
+
+[node name="Coyote" type="Timer" parent="." unique_id=1725458199]
+wait_time = 0.15
+one_shot = true
+
+[node name="Dash" type="Timer" parent="." unique_id=1972666488]
+wait_time = 0.2
+one_shot = true
+
+[node name="HealthComponant" type="Node" parent="." unique_id=1452343922 node_paths=PackedStringArray("player")]
+script = ExtResource("3_e80uo")
+player = NodePath("..")
+max_health = 5
+metadata/_custom_type_script = "uid://lvufi2w0pqay"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=635795380]
+sprite_frames = SubResource("SpriteFrames_y6uw8")
+animation = &"Dash"
+
+[node name="Marker2D" type="Marker2D" parent="AnimatedSprite2D" unique_id=1501255259]
+position = Vector2(9, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite2D" unique_id=360576513]
+visible = false
+position = Vector2(4, 1.0000002)
+texture = ExtResource("3_kne1u")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 8)
+
+[node name="HitBoxComponat" type="Area2D" parent="AnimatedSprite2D" unique_id=1599813300]
+monitoring = false
+monitorable = false
+script = ExtResource("4_e80uo")
+metadata/_custom_type_script = "uid://d2x7qeimhq10o"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AnimatedSprite2D/HitBoxComponat" unique_id=571833924]
+polygon = PackedVector2Array(0.99999976, 3, 4.9999995, 3.0000005, 8, 1.0000007, 8, -0.9999993, 7, -1.9999994, 5.0000005, -2.9999995, 3.0000002, -2.9999998)
+
+[node name="HurtBoxComponant" type="Area2D" parent="." unique_id=685436081 node_paths=PackedStringArray("Health_Companant")]
+script = ExtResource("4_cxr5p")
+Health_Companant = NodePath("../HealthComponant")
+metadata/_custom_type_script = "uid://bptnju636vkym"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponant" unique_id=977059015]
+shape = SubResource("RectangleShape2D_rq17j")
